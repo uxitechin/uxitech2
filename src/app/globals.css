@@ -64,6 +64,30 @@ body {
   background: #2C72B2;
 }
 
+/* Custom Admin Modal Scrollbar */
+.admin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #A3A39B #F5F5F3;
+}
+
+.admin-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.admin-scroll::-webkit-scrollbar-track {
+  background: #F5F5F3;
+  border-radius: 9999px;
+}
+
+.admin-scroll::-webkit-scrollbar-thumb {
+  background: #A3A39B;
+  border-radius: 9999px;
+}
+
+.admin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #2C72B2;
+}
+
 /* Subtle Canvas Grid Texture */
 .canvas-grid {
   background-size: 48px 48px;

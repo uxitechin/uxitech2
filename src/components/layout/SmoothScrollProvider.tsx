@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 export default function SmoothScrollProvider({
@@ -8,7 +9,14 @@ export default function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+
   useEffect(() => {
+    // Disable smooth scroll on admin routes so admin modals and tables have pure native scrolling
+    if (pathname?.startsWith("/admin")) {
+      return;
+    }
+
     // Respect user's motion preferences or mobile touch devices for native momentum
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -39,7 +47,7 @@ export default function SmoothScrollProvider({
       cancelAnimationFrame(animId);
       lenis.destroy();
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }

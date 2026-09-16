@@ -286,8 +286,14 @@ export default function AdminTestimonialsPage() {
 
       {/* Edit / Create Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-          <div className="bg-white rounded-3xl border border-[#EAEAE7] shadow-2xl max-w-lg w-full h-[88vh] max-h-[750px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150 my-auto">
+        <div
+          data-lenis-prevent="true"
+          className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+        >
+          <div
+            data-lenis-prevent="true"
+            className="bg-white rounded-3xl border border-[#EAEAE7] shadow-2xl max-w-lg w-full h-[88vh] max-h-[750px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150 my-auto"
+          >
             <div className="p-5 sm:p-6 border-b border-[#EAEAE7] flex items-center justify-between bg-white shrink-0">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#8E8E8E] tracking-wider block">
@@ -310,7 +316,10 @@ export default function AdminTestimonialsPage() {
             {/* Modal Form wrapping Body + Footer */}
             <form onSubmit={handleSave} className="flex-1 min-h-0 flex flex-col overflow-hidden">
               {/* Scrollable Form Content */}
-              <div className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 space-y-4">
+              <div
+                data-lenis-prevent="true"
+                className="flex-1 min-h-0 overflow-y-auto admin-scroll overscroll-contain p-5 sm:p-6 space-y-4"
+              >
                 {formError && (
                   <div className="p-3 rounded-xl bg-[#FEE4E2] border border-[#FECDCA] text-xs text-[#D92D20]">
                     {formError}
