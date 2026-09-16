@@ -435,10 +435,10 @@ export default function AdminProjectsPage() {
 
       {/* Create / Edit Project Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-[#EAEAE7] shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+          <div className="bg-white rounded-3xl border border-[#EAEAE7] shadow-2xl max-w-2xl w-full h-[88vh] max-h-[850px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150 my-auto">
             {/* Modal Header */}
-            <div className="p-6 border-b border-[#EAEAE7] flex items-center justify-between sticky top-0 bg-white z-10">
+            <div className="p-5 sm:p-6 border-b border-[#EAEAE7] flex items-center justify-between bg-white shrink-0">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#8E8E8E] tracking-wider block">
                   Project Record Editor
@@ -450,19 +450,22 @@ export default function AdminProjectsPage() {
 
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-2 rounded-xl text-[#8E8E8E] hover:text-[#171717] hover:bg-[#FAFAF8]"
+                className="p-2 rounded-xl text-[#8E8E8E] hover:text-[#171717] hover:bg-[#FAFAF8] transition-colors"
+                type="button"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Modal Body */}
-            <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 space-y-4">
-              {formError && (
-                <div className="p-3 rounded-xl bg-[#FEE4E2] border border-[#FECDCA] text-xs text-[#D92D20]">
-                  {formError}
-                </div>
-              )}
+            {/* Modal Form wrapping Body + Footer */}
+            <form onSubmit={handleSave} className="flex-1 min-h-0 flex flex-col overflow-hidden">
+              {/* Scrollable Form Content */}
+              <div className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 space-y-4">
+                {formError && (
+                  <div className="p-3 rounded-xl bg-[#FEE4E2] border border-[#FECDCA] text-xs text-[#D92D20]">
+                    {formError}
+                  </div>
+                )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -708,13 +711,14 @@ export default function AdminProjectsPage() {
                   />
                 </div>
               </div>
+              </div>
 
-              {/* Modal Actions */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#EAEAE7]">
+              {/* Pinned Modal Actions Footer */}
+              <div className="p-4 sm:p-5 border-t border-[#EAEAE7] bg-[#FAFAF8] flex items-center justify-end gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono rounded-full bg-[#FAFAF8] border border-[#EAEAE7] text-[#6F6F6F] hover:text-[#171717]"
+                  className="px-4 py-2 text-xs font-mono rounded-full bg-white border border-[#EAEAE7] text-[#6F6F6F] hover:text-[#171717] transition-colors"
                 >
                   Cancel
                 </button>
