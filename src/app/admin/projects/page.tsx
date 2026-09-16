@@ -10,6 +10,7 @@ import {
   Plus,
   Search,
   ExternalLink,
+  Globe,
   Edit2,
   Trash2,
   Eye,
@@ -36,6 +37,7 @@ interface ProjectItem {
   result: string;
   technologies: string[];
   images: string[];
+  liveUrl?: string;
   featured: boolean;
   published: boolean;
   order: number;
@@ -56,6 +58,7 @@ const emptyForm = {
   result: "",
   technologies: "Next.js, TypeScript, Tailwind CSS",
   images: "",
+  liveUrl: "",
   featured: false,
   published: true,
   order: 0,
@@ -120,6 +123,7 @@ export default function AdminProjectsPage() {
       result: project.result,
       technologies: project.technologies?.join(", ") || "",
       images: project.images?.join(", ") || "",
+      liveUrl: project.liveUrl || "",
       featured: project.featured,
       published: project.published,
       order: project.order || 0,
@@ -323,6 +327,19 @@ export default function AdminProjectsPage() {
                   <span className="text-[10px] font-mono text-[#2C72B2] bg-[#EBF3FA] px-2 py-0.5 rounded-md border border-[#D5E7F7]">
                     {p.category}
                   </span>
+                  {p.liveUrl && (
+                    <a
+                      href={p.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[10px] font-mono text-[#2C72B2] bg-[#EBF3FA] px-2 py-0.5 rounded-md border border-[#D5E7F7] hover:bg-white flex items-center gap-1 font-semibold transition-colors"
+                      title={`Visit Live Website: ${p.liveUrl}`}
+                    >
+                      <Globe className="w-2.5 h-2.5" />
+                      <span>Live Site</span>
+                      <ExternalLink className="w-2 h-2" />
+                    </a>
+                  )}
                   {p.featured && (
                     <span className="text-[10px] font-mono text-[#C4320A] bg-[#FEF6EE] px-2 py-0.5 rounded-md border border-[#F9DBAF] flex items-center gap-1 font-semibold">
                       <Star className="w-2.5 h-2.5 fill-current" /> Featured
@@ -356,7 +373,20 @@ export default function AdminProjectsPage() {
 
               {/* Actions */}
               <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
-                {/* Public Preview Link */}
+                {/* Live Client Website */}
+                {p.liveUrl && (
+                  <a
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-xl bg-[#EBF3FA] border border-[#D5E7F7] text-[#2C72B2] hover:bg-white transition-colors"
+                    title={`Visit Client Live Website (${p.liveUrl})`}
+                  >
+                    <Globe className="w-4 h-4" />
+                  </a>
+                )}
+
+                {/* Public Case Study Preview Link */}
                 <Link
                   href={`/work/${p.slug}`}
                   target="_blank"
@@ -492,6 +522,25 @@ export default function AdminProjectsPage() {
                     className="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAFAF8] border border-[#EAEAE7] text-[#171717] focus:outline-none focus:border-[#2C72B2]"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono uppercase text-[#6F6F6F] mb-1">
+                  Live Website URL (Optional)
+                </label>
+                <div className="relative">
+                  <Globe className="w-4 h-4 text-[#8E8E8E] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="url"
+                    value={formData.liveUrl}
+                    onChange={(e) => setFormData({ ...formData, liveUrl: e.target.value })}
+                    placeholder="https://clientwebsite.com (direct live link for portfolio & case study)"
+                    className="w-full pl-9 pr-3.5 py-2 text-xs rounded-xl bg-[#FAFAF8] border border-[#EAEAE7] text-[#171717] focus:outline-none focus:border-[#2C72B2]"
+                  />
+                </div>
+                <span className="text-[10px] text-[#8E8E8E] mt-1 block">
+                  Add the live website URL so visitors can test or visit the client&apos;s real site directly.
+                </span>
               </div>
 
               <div>

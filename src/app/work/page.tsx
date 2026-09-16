@@ -53,12 +53,14 @@ export default async function WorkPage() {
       {/* Projects Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
         {projects.map((project: any) => (
-          <Link
+          <div
             key={project.slug}
-            href={`/work/${project.slug}`}
-            className="group block p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#FAFAF8] hover:bg-white border border-[#EAEAE7] hover:border-[#2C72B2]/40 shadow-uxi-sm hover:shadow-uxi-md transition-all duration-300 flex flex-col justify-between"
+            className="group p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#FAFAF8] hover:bg-white border border-[#EAEAE7] hover:border-[#2C72B2]/40 shadow-uxi-sm hover:shadow-uxi-md transition-all duration-300 flex flex-col justify-between"
           >
-            <div className="space-y-3 sm:space-y-4">
+            <Link
+              href={`/work/${project.slug}`}
+              className="space-y-3 sm:space-y-4 block"
+            >
               {/* Graphic Banner */}
               <div className="aspect-[16/10] rounded-xl sm:rounded-2xl bg-white border border-[#EAEAE7] flex flex-col items-center justify-center p-3 sm:p-6 relative overflow-hidden text-center">
                 <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-[#2C72B2]/15 to-[#1D68BD]/10 absolute -top-8 -right-8 sm:-top-10 sm:-right-10 blur-xl group-hover:scale-125 transition-transform duration-500" />
@@ -86,13 +88,31 @@ export default async function WorkPage() {
                   {project.shortDescription || project.description}
                 </p>
               </div>
-            </div>
+            </Link>
 
-            <div className="pt-3 sm:pt-6 mt-3 sm:mt-6 border-t border-[#EAEAE7] flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#171717] group-hover:text-[#2C72B2]">
-              <span>Case Study</span>
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <div className="pt-3 sm:pt-6 mt-3 sm:mt-6 border-t border-[#EAEAE7] flex items-center justify-between gap-2">
+              <Link
+                href={`/work/${project.slug}`}
+                className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#171717] hover:text-[#2C72B2] transition-colors"
+              >
+                <span>Case Study</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EBF3FA] hover:bg-white border border-[#D5E7F7] hover:border-[#2C72B2] text-[10px] sm:text-[11px] font-mono font-semibold text-[#2C72B2] transition-all shadow-xs"
+                  title={`Open live website: ${project.liveUrl}`}
+                >
+                  <span>Live Site</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+              )}
             </div>
-          </Link>
+          </div>
         ))}
       </div>
 

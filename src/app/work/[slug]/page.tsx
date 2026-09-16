@@ -84,6 +84,20 @@ export default async function CaseStudyPage({
           {project.description}
         </p>
 
+        {project.liveUrl && (
+          <div className="pt-2">
+            <Button
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="primary"
+              size="md"
+            >
+              VISIT LIVE WEBSITE ↗
+            </Button>
+          </div>
+        )}
+
         {/* Metadata Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#EAEAE7]">
           <div>
@@ -215,6 +229,19 @@ export default async function CaseStudyPage({
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
+          {project.liveUrl && (
+            <Button
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outline"
+              size="md"
+              className="w-full sm:w-auto justify-center"
+            >
+              VISIT LIVE SITE ↗
+            </Button>
+          )}
+
           <Link
             href={`/work/${nextProject.slug}`}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-[#171717] bg-[#EBF3FA] hover:bg-white border border-[#2C72B2]/40 transition-colors shadow-sm"

@@ -14,6 +14,7 @@ export interface IProject extends Document {
   result: string;
   technologies: string[];
   images: string[];
+  liveUrl?: string;
   featured: boolean;
   published: boolean;
   order: number;
@@ -36,6 +37,7 @@ const ProjectSchema: Schema<IProject> = new Schema(
     result: { type: String, required: true },
     technologies: [{ type: String }],
     images: [{ type: String }],
+    liveUrl: { type: String, trim: true, default: "" },
     featured: { type: Boolean, default: false },
     published: { type: Boolean, default: true },
     order: { type: Number, default: 0 },

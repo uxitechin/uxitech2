@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 export interface LiquidMetalButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   href?: string;
+  target?: string;
+  rel?: string;
   variant?: "primary" | "secondary" | "outline" | "ghost";
   size?: "sm" | "md" | "lg";
   showArrow?: boolean;
@@ -17,6 +19,8 @@ export interface LiquidMetalButtonProps
 
 export function LiquidMetalButton({
   href,
+  target,
+  rel,
   variant = "primary",
   size = "md",
   showArrow = true,
@@ -155,6 +159,8 @@ export function LiquidMetalButton({
     return (
       <Link
         href={href}
+        target={target}
+        rel={target === "_blank" && !rel ? "noopener noreferrer" : rel}
         ref={elementRef as React.Ref<HTMLAnchorElement>}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => {

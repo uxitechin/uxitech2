@@ -129,7 +129,7 @@ export default function WorkPreviewSection({
                     </div>
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <Button
                       href={`/work/${project.slug}`}
                       variant="primary"
@@ -138,6 +138,18 @@ export default function WorkPreviewSection({
                     >
                       VIEW CASE STUDY
                     </Button>
+                    {project.liveUrl && (
+                      <Button
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="secondary"
+                        size="md"
+                        className="w-full sm:w-auto justify-center"
+                      >
+                        VISIT LIVE SITE ↗
+                      </Button>
+                    )}
                   </div>
                 </div>
               </motion.div>

@@ -80,6 +80,7 @@ export async function POST(request: NextRequest) {
         : typeof body.images === "string" && body.images.trim()
         ? [body.images.trim()]
         : [],
+      liveUrl: typeof body.liveUrl === "string" ? body.liveUrl.trim() : "",
     });
 
     return NextResponse.json({
@@ -131,6 +132,10 @@ export async function PUT(request: NextRequest) {
 
     if (typeof updateData.images === "string") {
       updateData.images = updateData.images.trim() ? [updateData.images.trim()] : [];
+    }
+
+    if (updateData.liveUrl !== undefined) {
+      updateData.liveUrl = typeof updateData.liveUrl === "string" ? updateData.liveUrl.trim() : "";
     }
 
     const updated = await Project.findByIdAndUpdate(targetId, updateData, {
