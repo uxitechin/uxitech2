@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "HOME", href: "/" },
   { label: "WORK", href: "/work" },
   { label: "SERVICES", href: "/services" },
+  { label: "PHOTOGRAPHY", href: "/photography-booking" },
   { label: "ABOUT", href: "/about" },
   { label: "CONTACT", href: "/contact" },
 ];
@@ -84,7 +85,7 @@ export default function Header() {
                     key={link.href}
                     href={link.href}
                     onMouseEnter={() => setHoveredIdx(idx)}
-                    className={`relative px-4 py-2 text-xs font-bold tracking-wider uppercase transition-colors duration-200 rounded-full flex items-center gap-1.5 z-10 ${
+                    className={`relative px-2.5 lg:px-4 py-2 text-[11px] lg:text-xs font-bold tracking-wider uppercase whitespace-nowrap transition-colors duration-200 rounded-full flex items-center gap-1.5 z-10 ${
                       isActive
                         ? "text-[#171717]"
                         : "text-[#6F6F6F] hover:text-[#171717]"

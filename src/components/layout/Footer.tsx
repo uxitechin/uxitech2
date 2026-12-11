@@ -66,6 +66,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/photography-booking"
+                  className="hover:text-[#2C72B2] transition-colors inline-flex items-center gap-1"
+                >
+                  PHOTOGRAPHY
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/about"
                   className="hover:text-[#2C72B2] transition-colors inline-flex items-center gap-1"
                 >
