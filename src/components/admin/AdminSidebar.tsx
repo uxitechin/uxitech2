@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Inbox,
+  Camera,
   Briefcase,
   Layers,
   MessageSquareQuote,
@@ -35,6 +36,7 @@ export default function AdminSidebar() {
     role: string;
   } | null>(null);
   const [newEnquiriesCount, setNewEnquiriesCount] = useState<number>(0);
+  const [pendingPhotoCount, setPendingPhotoCount] = useState<number>(0);
 
   useEffect(() => {
     // Fetch current admin session
@@ -47,12 +49,15 @@ export default function AdminSidebar() {
       })
       .catch(() => {});
 
-    // Fetch new enquiries count
+    // Fetch new enquiries & pending photography count
     fetch("/api/admin/stats")
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.stats?.enquiries?.new !== undefined) {
           setNewEnquiriesCount(data.stats.enquiries.new);
+        }
+        if (data.success && data.stats?.photography?.pending !== undefined) {
+          setPendingPhotoCount(data.stats.photography.pending);
         }
       })
       .catch(() => {});
@@ -75,6 +80,12 @@ export default function AdminSidebar() {
       href: "/admin/enquiries",
       icon: Inbox,
       badgeCount: newEnquiriesCount > 0 ? newEnquiriesCount : undefined,
+    },
+    {
+      name: "Photography",
+      href: "/admin/photography",
+      icon: Camera,
+      badgeCount: pendingPhotoCount > 0 ? pendingPhotoCount : undefined,
     },
     { name: "Projects", href: "/admin/projects", icon: Briefcase },
     { name: "Services", href: "/admin/services", icon: Layers },

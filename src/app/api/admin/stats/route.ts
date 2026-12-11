@@ -5,6 +5,7 @@ import Project from "@/lib/db/models/Project";
 import Service from "@/lib/db/models/Service";
 import Testimonial from "@/lib/db/models/Testimonial";
 import MediaItem from "@/lib/db/models/MediaItem";
+import PhotographyBooking from "@/lib/db/models/PhotographyBooking";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,8 @@ export async function GET() {
       totalTestimonials,
       publishedTestimonials,
       totalMedia,
+      totalPhotoBookings,
+      pendingPhotoBookings,
       recentEnquiries,
     ] = await Promise.all([
       ProjectEnquiry.countDocuments(),
@@ -33,6 +36,8 @@ export async function GET() {
       Testimonial.countDocuments(),
       Testimonial.countDocuments({ published: true }),
       MediaItem.countDocuments(),
+      PhotographyBooking.countDocuments(),
+      PhotographyBooking.countDocuments({ bookingStatus: "pending" }),
       ProjectEnquiry.find().sort({ createdAt: -1 }).limit(5).lean(),
     ]);
 
@@ -57,6 +62,10 @@ export async function GET() {
         },
         media: {
           total: totalMedia,
+        },
+        photography: {
+          total: totalPhotoBookings,
+          pending: pendingPhotoBookings,
         },
       },
       recentEnquiries,

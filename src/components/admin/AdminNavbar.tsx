@@ -8,6 +8,7 @@ import {
   X,
   LayoutDashboard,
   Inbox,
+  Camera,
   Briefcase,
   Layers,
   MessageSquareQuote,
@@ -36,6 +37,7 @@ export default function AdminNavbar() {
   const navItems = [
     { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
     { name: "Enquiries", href: "/admin/enquiries", icon: Inbox },
+    { name: "Photography", href: "/admin/photography", icon: Camera },
     { name: "Projects", href: "/admin/projects", icon: Briefcase },
     { name: "Services", href: "/admin/services", icon: Layers },
     { name: "Testimonials", href: "/admin/testimonials", icon: MessageSquareQuote },

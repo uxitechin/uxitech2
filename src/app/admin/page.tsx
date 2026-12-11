@@ -6,6 +6,7 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import {
   Inbox,
+  Camera,
   Briefcase,
   Layers,
   MessageSquareQuote,
@@ -27,6 +28,7 @@ interface DashboardStats {
   services: { total: number; published: number };
   testimonials: { total: number; published: number };
   media: { total: number };
+  photography?: { total: number; pending: number };
 }
 
 interface Enquiry {
@@ -133,7 +135,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Metrics Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Card 1: Inbound Enquiries */}
         <Link
           href="/admin/enquiries"
@@ -229,10 +231,37 @@ export default function AdminDashboardPage() {
             </span>
           </div>
         </Link>
+
+        {/* Card 5: Photography Bookings */}
+        <Link
+          href="/admin/photography"
+          className="p-5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs hover:border-[#2C72B2]/40 transition-all group flex flex-col justify-between"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#6F6F6F]">
+              Photography Shoots
+            </span>
+            <div className="w-8 h-8 rounded-lg bg-[#EBF3FA] text-[#2C72B2] flex items-center justify-center">
+              <Camera className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="mt-4 flex items-baseline justify-between">
+            <span className="text-3xl font-black text-[#171717]">
+              {stats?.photography?.total ?? "—"}
+            </span>
+            {stats?.photography?.pending ? (
+              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FEF6EE] text-[#C4320A] border border-[#F9DBAF]">
+                {stats.photography.pending} Pending
+              </span>
+            ) : (
+              <span className="text-[11px] font-mono text-[#8E8E8E]">All clear</span>
+            )}
+          </div>
+        </Link>
       </div>
 
       {/* Quick Launchpad & Fast Actions */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <Link
           href="/admin/projects"
           className="p-4 rounded-xl bg-white border border-[#EAEAE7] hover:bg-[#FAFAF8] flex items-center gap-3 transition-colors group"
@@ -246,6 +275,23 @@ export default function AdminDashboardPage() {
             </span>
             <span className="text-[11px] text-[#8E8E8E] block">
               Publish case study
+            </span>
+          </div>
+        </Link>
+
+        <Link
+          href="/admin/photography"
+          className="p-4 rounded-xl bg-white border border-[#EAEAE7] hover:bg-[#FAFAF8] flex items-center gap-3 transition-colors group"
+        >
+          <div className="w-8 h-8 rounded-lg bg-[#EBF3FA] text-[#2C72B2] flex items-center justify-center">
+            <Camera className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="text-xs font-bold text-[#171717] block">
+              Photography Bookings
+            </span>
+            <span className="text-[11px] text-[#8E8E8E] block">
+              {stats?.photography?.total ?? 0} total · {stats?.photography?.pending ?? 0} pending
             </span>
           </div>
         </Link>
