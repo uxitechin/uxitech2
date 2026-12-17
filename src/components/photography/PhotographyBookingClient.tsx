@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useRef } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
@@ -167,16 +167,28 @@ export default function PhotographyBookingClient({
   const packages = initialPackages;
   const settings = initialSettings;
 
-  const bookingSectionRef = useRef<HTMLDivElement>(null);
-  const packagesSectionRef = useRef<HTMLDivElement>(null);
+  const modalScrollRef = useRef<HTMLDivElement>(null);
 
   const minDateStr = useMemo(
     () => getMinDateIST(settings.minAdvanceDays ?? 2),
     [settings.minAdvanceDays]
   );
 
-  // Detail modal state
+  // Modals state
   const [detailPkg, setDetailPkg] = useState<PhotographyPackageDTO | null>(null);
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState<boolean>(false);
+
+  // Lock background scroll when booking or detail modal is open
+  useEffect(() => {
+    if (isBookingModalOpen || detailPkg) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isBookingModalOpen, detailPkg]);
 
   // FAQ state
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -250,8 +262,8 @@ export default function PhotographyBookingClient({
   const [submitting, setSubmitting] = useState(false);
   const [bookingResult, setBookingResult] = useState<BookingResult | null>(null);
 
-  // Switch package cleanly and reset location / add-ons appropriately
-  const handleSelectPackage = (code: string, scrollToForm = false, enableCamera = false) => {
+  // Switch package cleanly and open booking modal directly when requested
+  const handleSelectPackage = (code: string, openModal = false, enableCamera = false) => {
     const pkg = packages.find((p) => p.code === code);
     if (!pkg) return;
 
@@ -273,14 +285,22 @@ export default function PhotographyBookingClient({
       }
     }
 
-    if (scrollToForm) {
+    if (openModal) {
       setBookingResult(null);
       setStep(1);
+      setIsBookingModalOpen(true);
       setTimeout(() => {
-        bookingSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 60);
+        modalScrollRef.current?.scrollTo({ top: 0, behavior: "instant" });
+      }, 20);
     }
   };
+
+  // Scroll modal body to top when advancing or going back between steps
+  useEffect(() => {
+    if (isBookingModalOpen) {
+      modalScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [step, isBookingModalOpen]);
 
   // Live Auto-Calculation (Business Logic)
   const pricing = useMemo(() => {
@@ -525,7 +545,7 @@ export default function PhotographyBookingClient({
       }
 
       setBookingResult(data.booking);
-      bookingSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      modalScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err: any) {
       setStepError(err.message || "Something went wrong. Please try again.");
     } finally {
@@ -558,219 +578,37 @@ export default function PhotographyBookingClient({
   return (
     <div className="min-h-screen bg-[#FFFDF9] text-[#171717]">
       {/* ================================================================ */}
-      {/* 1. HERO SECTION                                                  */}
+      {/* 1. HERO + ALL 4 FULL PACKAGES IMMEDIATELY                        */}
       {/* ================================================================ */}
       <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 overflow-hidden canvas-radial-glow border-b border-[#EAEAE7]">
         <div className="absolute inset-0 canvas-grid opacity-55 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-12 lg:gap-y-6 items-start">
-            {/* Block A: Hero Headline & Description */}
-            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Badge variant="blue">UXI SERVICES</Badge>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF3] border border-[#ABEFC6] text-[#027A48] text-[11px] font-bold uppercase tracking-wider">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                  Online Booking Available
-                </span>
-              </div>
-
-              <h1 className="text-4xl sm:text-6xl font-black tracking-[-0.03em] text-[#171717] leading-[1.03]">
-                Photography &amp;{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2C72B2] via-[#1D68BD] to-[#2563EB]">
-                  Reel Shoots.
-                </span>
-              </h1>
-
-              <p className="text-base sm:text-xl text-[#6F6F6F] max-w-2xl leading-relaxed">
-                Capture your special moments. Turn your ideas into high-impact creative reels —
-                from luxury car deliveries and birthdays to couple shoots and pro Instagram reel
-                editing across Vijayawada, Mangalagiri, Gannavaram &amp; Guntur.
-              </p>
+          {/* Clean Top Intro */}
+          <div className="max-w-3xl space-y-5 mb-10 sm:mb-14">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Badge variant="blue">UXI SERVICES</Badge>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF3] border border-[#ABEFC6] text-[#027A48] text-[11px] font-bold uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+                Online Booking Available
+              </span>
             </div>
 
-            {/* Block B: Transparent Regional Pricing FIRST (Mobile top below intro, Desktop right column) */}
-            <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 space-y-4">
-              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[#EAEAE7] shadow-uxi-md space-y-5">
-                <div className="flex items-center justify-between border-b border-[#EAEAE7] pb-4">
-                  <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
-                      4 Curated Packages
-                    </span>
-                    <h2 className="text-base sm:text-lg font-extrabold text-[#171717] mt-0.5">
-                      Transparent Regional Pricing
-                    </h2>
-                  </div>
-                  <Badge variant="neutral">AP</Badge>
-                </div>
+            <h1 className="text-4xl sm:text-6xl font-black tracking-[-0.03em] text-[#171717] leading-[1.03]">
+              Photography &amp;{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2C72B2] via-[#1D68BD] to-[#2563EB]">
+                Reel Shoots.
+              </span>
+            </h1>
 
-                <div className="space-y-2.5">
-                  {packages.map((pkg) => {
-                    const imgSrc = getPackageImage(pkg.code);
-                    return (
-                      <button
-                        key={pkg.code}
-                        type="button"
-                        onClick={() => handleSelectPackage(pkg.code, true)}
-                        className="w-full text-left p-2.5 sm:p-3 rounded-2xl bg-[#FAFAF8] hover:bg-[#EBF3FA]/50 border border-[#EAEAE7] hover:border-[#2C72B2]/40 transition-all flex items-center justify-between gap-3 group"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-14 h-11 sm:w-16 sm:h-12 rounded-xl overflow-hidden border border-[#EAEAE7] bg-[#F5F5F3] shrink-0">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={imgSrc}
-                              alt={pkg.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-bold text-[#171717] group-hover:text-[#2C72B2] transition-colors leading-snug">
-                              {pkg.numberLabel}. {pkg.title}
-                            </p>
-                            <p className="text-[11px] text-[#6F6F6F] truncate mt-0.5">
-                              {pkg.durationLabel} · {pkg.deliveryLabel}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <span className="text-xs font-mono font-extrabold text-[#171717] block whitespace-nowrap">
-                            {getStartingPrice(pkg)}
-                          </span>
-                          <span className="text-[10px] font-mono text-[#2C72B2] font-semibold">
-                            Book →
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Urgent / 1-Day Before / Other Events Direct Contact Banner */}
-              <div className="p-5 rounded-3xl bg-[#EBF3FA] border border-[#D5E7F7] space-y-3">
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-white text-[#2C72B2] border border-[#D5E7F7] flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#171717]">
-                      1-Day Urgent Shoot or Custom Event?
-                    </p>
-                    <p className="text-xs text-[#555555] leading-relaxed">
-                      Need a shoot within 24 hours (1 day before), full-day wedding, or other
-                      event requirements? Contact our shoot coordinators directly:
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <a
-                    href={`tel:${tel1}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#D5E7F7] hover:border-[#2C72B2] text-xs font-mono font-bold text-[#171717] transition-colors shadow-xs"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#2C72B2]" />
-                    {settings.contactPhone1}
-                  </a>
-                  <a
-                    href={`tel:${tel2}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#D5E7F7] hover:border-[#2C72B2] text-xs font-mono font-bold text-[#171717] transition-colors shadow-xs"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#2C72B2]" />
-                    {settings.contactPhone2}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Block C: Advance Payment, Booking Rules & CTAs (Comes AFTER prices on mobile!) */}
-            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-6">
-              {/* Key Business Rule Highlights */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3.5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
-                    Instant Confirmation
-                  </span>
-                  <p className="text-sm font-extrabold text-[#171717] mt-0.5">
-                    Pay {settings.advancePercentage}% Advance
-                  </p>
-                  <p className="text-[11px] text-[#6F6F6F]">For any selected package</p>
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
-                    Booking Rule
-                  </span>
-                  <p className="text-sm font-extrabold text-[#171717] mt-0.5">
-                    Min {settings.minAdvanceDays} Days Advance
-                  </p>
-                  <p className="text-[11px] text-[#6F6F6F]">Required for online slots</p>
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
-                    Pro Upgrade
-                  </span>
-                  <p className="text-sm font-extrabold text-[#171717] mt-0.5">
-                    Nikon Z6 Add-on
-                  </p>
-                  <p className="text-[11px] text-[#6F6F6F]">
-                    +{formatINR(settings.cameraAddonPrice)} on any shoot
-                  </p>
-                </div>
-              </div>
-
-              {/* Hero CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <Button
-                  size="lg"
-                  variant="primary"
-                  onClick={() =>
-                    bookingSectionRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    })
-                  }
-                  className="w-full sm:w-auto justify-center"
-                >
-                  BOOK YOUR SHOOT
-                </Button>
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  arrowDirection="down"
-                  onClick={() =>
-                    packagesSectionRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    })
-                  }
-                  className="w-full sm:w-auto justify-center"
-                >
-                  EXPLORE PACKAGES
-                </Button>
-              </div>
-            </div>
+            <p className="text-base sm:text-xl text-[#6F6F6F] max-w-2xl leading-relaxed">
+              Capture your special moments. Turn your ideas into high-impact creative reels —
+              from luxury car deliveries and birthdays to couple shoots and pro Instagram reel
+              editing across Vijayawada, Mangalagiri, Gannavaram &amp; Guntur.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* ================================================================ */}
-      {/* 2. AVAILABLE PACKAGES + NIKON Z6 ADD-ON                          */}
-      {/* ================================================================ */}
-      <section
-        ref={packagesSectionRef}
-        id="packages"
-        className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <div className="max-w-3xl space-y-3 mb-12">
-          <Badge variant="blue">01 — Packages &amp; Rates</Badge>
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#171717]">
-            Choose Your Shoot or Editing Package
-          </h2>
-          <p className="text-sm sm:text-base text-[#6F6F6F]">
-            Every package includes transparent pricing and instant 50% advance slot confirmation.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* All 4 Full Package Cards Directly Visible (No Minimised List) */}
+          <div id="packages" className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {packages.map((pkg) => {
             const imgSrc = getPackageImage(pkg.code);
             return (
@@ -948,10 +786,7 @@ export default function PhotographyBookingClient({
                 if (selectedPkg?.code === "reel-editing") {
                   handleSelectPackage("car-delivery", true, true);
                 } else {
-                  bookingSectionRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  });
+                  handleSelectPackage(selectedPkg?.code || "car-delivery", true, true);
                 }
               }}
               className="px-4 py-2 rounded-full bg-white text-[#171717] hover:bg-[#EBF3FA] text-xs font-bold uppercase tracking-wider transition-colors"
@@ -960,176 +795,131 @@ export default function PhotographyBookingClient({
             </button>
           </div>
         </div>
-      </section>
 
-      {/* ================================================================ */}
-      {/* 3. PACKAGE COMPARISON & PRICING TABLE                            */}
-      {/* ================================================================ */}
-      <section className="py-16 bg-[#FAFAF8] border-y border-[#EAEAE7]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-2 mb-10">
-            <Badge variant="neutral">02 — Side-by-Side</Badge>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#171717]">
-              Package Comparison &amp; Pricing
-            </h2>
-            <p className="text-sm text-[#6F6F6F]">
-              Compare base pricing across regions, shoot durations, and add-on eligibility at a glance.
-            </p>
-          </div>
-
-          <div className="overflow-x-auto rounded-3xl bg-white border border-[#EAEAE7] shadow-xs">
-            <table className="w-full text-left border-collapse min-w-[720px]">
-              <thead>
-                <tr className="bg-[#F5F5F3] border-b border-[#EAEAE7] text-[11px] font-mono uppercase tracking-wider text-[#6F6F6F]">
-                  <th className="py-4 px-5">Package</th>
-                  <th className="py-4 px-4">Duration</th>
-                  <th className="py-4 px-4">Vijayawada</th>
-                  <th className="py-4 px-4">Mangalagiri / Gannavaram</th>
-                  <th className="py-4 px-4">Guntur</th>
-                  <th className="py-4 px-4">Extra Hour</th>
-                  <th className="py-4 px-4">Nikon Z6</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#EAEAE7] text-sm">
-                {packages.map((pkg) => {
-                  const vja = pkg.locationPrices?.find((l) =>
-                    l.location.toLowerCase().includes("vijayawada")
-                  );
-                  const mg = pkg.locationPrices?.find((l) =>
-                    l.location.toLowerCase().includes("mangalagiri")
-                  );
-                  const gnt = pkg.locationPrices?.find((l) =>
-                    l.location.toLowerCase().includes("guntur")
-                  );
-
-                  return (
-                    <tr
-                      key={pkg.code}
-                      className="hover:bg-[#FAFAF8] transition-colors"
-                    >
-                      <td className="py-4 px-5">
-                        <p className="font-bold text-[#171717]">{pkg.title}</p>
-                        <p className="text-[11px] text-[#6F6F6F]">{pkg.deliveryLabel}</p>
-                      </td>
-                      <td className="py-4 px-4 text-xs font-mono text-[#4A4A4A]">
-                        {pkg.durationLabel}
-                      </td>
-                      {pkg.pricingType === "editing_tiered" ? (
-                        <td
-                          colSpan={3}
-                          className="py-4 px-4 text-xs font-mono font-bold text-[#027A48]"
-                        >
-                          {getStartingPrice(pkg)} / Reel (Online via Google Drive — Any Location)
-                        </td>
-                      ) : (
-                        <>
-                          <td className="py-4 px-4 font-mono font-bold text-[#171717]">
-                            {vja ? formatINR(vja.price) : "—"}
-                          </td>
-                          <td className="py-4 px-4 font-mono font-bold text-[#171717]">
-                            {mg ? formatINR(mg.price) : "—"}
-                          </td>
-                          <td className="py-4 px-4 font-mono font-bold text-[#171717]">
-                            {gnt ? formatINR(gnt.price) : "On Request"}
-                          </td>
-                        </>
-                      )}
-                      <td className="py-4 px-4 text-xs font-mono text-[#6F6F6F]">
-                        {pkg.extraHourRate > 0
-                          ? `${formatINR(pkg.extraHourRate)}/hr`
-                          : "Fixed"}
-                      </td>
-                      <td className="py-4 px-4 text-xs font-mono">
-                        {pkg.allowCameraAddon ? (
-                          <span className="text-[#2C72B2] font-bold">
-                            +{formatINR(settings.cameraAddonPrice)}
-                          </span>
-                        ) : (
-                          <span className="text-[#8E8E8E]">N/A</span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================ */}
-      {/* 4. HOW BOOKING WORKS                                             */}
-      {/* ================================================================ */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-2 mb-10">
-          <Badge variant="blue">03 — How Booking Works</Badge>
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#171717]">
-            Confirmed in 5 Simple Steps
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {[
-            {
-              num: "01",
-              title: "Select Package",
-              desc: "Pick one of our 4 packages, location, extra hours & optional Nikon Z6.",
-            },
-            {
-              num: "02",
-              title: "Basic Details",
-              desc: "Enter your name, mobile number & WhatsApp contact.",
-            },
-            {
-              num: "03",
-              title: "Shoot / Edit Brief",
-              desc: "Answer quick tailored questions for your chosen shoot or editing clips.",
-            },
-            {
-              num: "04",
-              title: "Date & Slot",
-              desc: `Book minimum ${settings.minAdvanceDays} days in advance (call us for 1-day urgent shoots).`,
-            },
-            {
-              num: "05",
-              title: `Pay ${settings.advancePercentage}% Advance`,
-              desc: "View exact auto-calculated quotation, pay 50% advance & lock your slot!",
-            },
-          ].map((item) => (
-            <div
-              key={item.num}
-              className="p-5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs space-y-2.5"
-            >
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#EBF3FA] text-[#2C72B2] font-mono text-xs font-extrabold border border-[#D5E7F7]">
-                {item.num}
+        {/* Advance Payment, Booking Rules & 1-Day Urgent Strip (After Packages & Prices) */}
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="p-4 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs flex flex-col justify-center">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
+                Instant Confirmation
               </span>
-              <h3 className="text-sm font-extrabold text-[#171717]">{item.title}</h3>
-              <p className="text-xs text-[#6F6F6F] leading-relaxed">{item.desc}</p>
+              <p className="text-sm font-extrabold text-[#171717] mt-0.5">
+                Pay {settings.advancePercentage}% Advance
+              </p>
+              <p className="text-[11px] text-[#6F6F6F]">For any selected package</p>
             </div>
-          ))}
+
+            <div className="p-4 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs flex flex-col justify-center">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
+                Booking Rule
+              </span>
+              <p className="text-sm font-extrabold text-[#171717] mt-0.5">
+                Min {settings.minAdvanceDays} Days Advance
+              </p>
+              <p className="text-[11px] text-[#6F6F6F]">Required for online slots</p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs flex flex-col justify-center">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
+                Pro Upgrade
+              </span>
+              <p className="text-sm font-extrabold text-[#171717] mt-0.5">
+                Nikon Z6 Add-on
+              </p>
+              <p className="text-[11px] text-[#6F6F6F]">
+                +{formatINR(settings.cameraAddonPrice)} on any shoot
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-[#EBF3FA] border border-[#D5E7F7] flex flex-col justify-between gap-3">
+            <div className="flex items-start gap-2.5">
+              <Phone className="w-4 h-4 text-[#2C72B2] shrink-0 mt-0.5" />
+              <div className="space-y-0.5">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#171717]">
+                  1-Day Urgent Shoot or Custom Event?
+                </p>
+                <p className="text-[11px] text-[#555555] leading-relaxed">
+                  Need a shoot within 24 hours (1 day before) or other event requirements? Contact directly:
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={`tel:${tel1}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#D5E7F7] hover:border-[#2C72B2] text-xs font-mono font-bold text-[#171717] transition-colors shadow-xs"
+              >
+                <Phone className="w-3 h-3 text-[#2C72B2]" />
+                {settings.contactPhone1}
+              </a>
+              <a
+                href={`tel:${tel2}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#D5E7F7] hover:border-[#2C72B2] text-xs font-mono font-bold text-[#171717] transition-colors shadow-xs"
+              >
+                <Phone className="w-3 h-3 text-[#2C72B2]" />
+                {settings.contactPhone2}
+              </a>
+            </div>
+          </div>
+        </div>
         </div>
       </section>
 
       {/* ================================================================ */}
-      {/* 5 & 6. DYNAMIC 5-STEP BOOKING FORM + 50% ADVANCE & CONFIRMATION  */}
+      {/* DIRECT POPUP BOOKING FORM MODAL (OPENS ON BOOK NOW CLICK)        */}
       {/* ================================================================ */}
-      <section
-        ref={bookingSectionRef}
-        id="booking-form"
-        className="py-16 sm:py-24 bg-[#FAFAF8] border-y border-[#EAEAE7]"
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
-            <Badge variant="blue">04 — Online Slot Reservation</Badge>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#171717]">
-              Book Your Shoot Today
-            </h2>
-            <p className="text-sm sm:text-base text-[#6F6F6F]">
-              Dynamic quotation &amp; {settings.advancePercentage}% advance calculator — updates
-              instantly as you customize your package.
-            </p>
-          </div>
+      {isBookingModalOpen && (
+        <div
+          data-lenis-prevent="true"
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5"
+          onClick={() => setIsBookingModalOpen(false)}
+        >
+          <div
+            data-lenis-prevent="true"
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#FAFAF8] rounded-3xl border border-[#EAEAE7] shadow-2xl max-w-5xl w-full h-[92vh] max-h-[860px] flex flex-col overflow-hidden"
+          >
+            {/* Modal Pinned Top Header */}
+            <div className="px-5 py-4 sm:px-7 sm:py-5 bg-white border-b border-[#EAEAE7] flex items-center justify-between gap-4 shrink-0">
+              <div className="min-w-0">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
+                  {bookingResult ? "Booking Confirmed" : `Online Slot Reservation · Step ${step} of 5`}
+                </span>
+                <h2 className="text-lg sm:text-xl font-black text-[#171717] truncate">
+                  {bookingResult
+                    ? `Reference ${bookingResult.bookingCode}`
+                    : selectedPkg?.title || "Book Your Shoot"}
+                </h2>
+              </div>
 
+              <div className="flex items-center gap-3 shrink-0">
+                {!bookingResult && (
+                  <div className="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF3] border border-[#ABEFC6]">
+                    <span className="text-[10px] font-mono uppercase font-bold text-[#05603A]">
+                      {settings.advancePercentage}% Advance:
+                    </span>
+                    <span className="text-sm font-mono font-black text-[#027A48]">
+                      {formatINR(pricing.advanceAmount)}
+                    </span>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setIsBookingModalOpen(false)}
+                  className="p-2 rounded-xl text-[#8E8E8E] hover:text-[#171717] hover:bg-[#FAFAF8] transition-colors"
+                  aria-label="Close booking form"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Scrollable Body */}
+            <div
+              ref={modalScrollRef}
+              data-lenis-prevent="true"
+              className="flex-1 min-h-0 overflow-y-auto admin-scroll overscroll-contain p-4 sm:p-6"
+            >
           {/* CONFIRMATION SCREEN */}
           {bookingResult ? (
             <motion.div
@@ -2228,7 +2018,7 @@ export default function PhotographyBookingClient({
               </div>
 
               {/* Sticky Live Quotation Sidebar (Always Visible!) */}
-              <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+              <div className="lg:col-span-4 lg:sticky lg:top-0 space-y-4">
                 <div className="p-6 rounded-3xl bg-white border border-[#EAEAE7] shadow-uxi-sm space-y-5">
                   <div className="flex items-center justify-between border-b border-[#EAEAE7] pb-3.5">
                     <div>
@@ -2340,15 +2130,17 @@ export default function PhotographyBookingClient({
               </div>
             </div>
           )}
+            </div>
+          </div>
         </div>
-      </section>
+      )}
 
       {/* ================================================================ */}
-      {/* 7. FAQS & CANCELLATION POLICY                                    */}
+      {/* FAQS & CANCELLATION POLICY                                       */}
       {/* ================================================================ */}
       <section className="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-2 mb-10">
-          <Badge variant="neutral">05 — Policies &amp; Answers</Badge>
+          <Badge variant="neutral">Policies &amp; Answers</Badge>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#171717]">
             FAQs &amp; Cancellation Policy
           </h2>
