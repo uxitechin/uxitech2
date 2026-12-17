@@ -6,12 +6,6 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import UpiQrCode from "@/components/photography/UpiQrCode";
 import {
-  Camera,
-  Film,
-  Car,
-  Sparkles,
-  Heart,
-  Sliders,
   Check,
   CheckCircle2,
   Clock,
@@ -20,7 +14,6 @@ import {
   MessageCircle,
   Calendar,
   AlertCircle,
-  ArrowRight,
   ArrowLeft,
   ChevronDown,
   Copy,
@@ -108,18 +101,18 @@ function formatINR(amount: number): string {
   return `₹${Number(amount || 0).toLocaleString("en-IN")}`;
 }
 
-function getPackageIcon(code: string) {
+function getPackageImage(code: string): string {
   switch (code) {
     case "car-delivery":
-      return Car;
+      return "/photography/car-delivery.jpg";
     case "event-shoot":
-      return Sparkles;
+      return "/photography/event-shoot.jpg";
     case "personal-couple":
-      return Heart;
+      return "/photography/couple-reel.jpg";
     case "reel-editing":
-      return Sliders;
+      return "/photography/reel-editing.jpg";
     default:
-      return Camera;
+      return "/photography/car-delivery.jpg";
   }
 }
 
@@ -599,35 +592,35 @@ export default function PhotographyBookingClient({
             <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 space-y-4">
               <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[#EAEAE7] shadow-uxi-md space-y-5">
                 <div className="flex items-center justify-between border-b border-[#EAEAE7] pb-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-2xl bg-[#EBF3FA] border border-[#D5E7F7] flex items-center justify-center text-[#2C72B2] shrink-0">
-                      <Film className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#8E8E8E] block">
-                        4 Curated Packages
-                      </span>
-                      <h2 className="text-base font-extrabold text-[#171717]">
-                        Transparent Regional Pricing
-                      </h2>
-                    </div>
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
+                      4 Curated Packages
+                    </span>
+                    <h2 className="text-base sm:text-lg font-extrabold text-[#171717] mt-0.5">
+                      Transparent Regional Pricing
+                    </h2>
                   </div>
                   <Badge variant="neutral">AP</Badge>
                 </div>
 
                 <div className="space-y-2.5">
                   {packages.map((pkg) => {
-                    const Icon = getPackageIcon(pkg.code);
+                    const imgSrc = getPackageImage(pkg.code);
                     return (
                       <button
                         key={pkg.code}
                         type="button"
                         onClick={() => handleSelectPackage(pkg.code, true)}
-                        className="w-full text-left p-3.5 rounded-2xl bg-[#FAFAF8] hover:bg-[#EBF3FA]/50 border border-[#EAEAE7] hover:border-[#2C72B2]/40 transition-all flex items-center justify-between gap-3 group"
+                        className="w-full text-left p-2.5 sm:p-3 rounded-2xl bg-[#FAFAF8] hover:bg-[#EBF3FA]/50 border border-[#EAEAE7] hover:border-[#2C72B2]/40 transition-all flex items-center justify-between gap-3 group"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-white border border-[#EAEAE7] flex items-center justify-center text-[#2C72B2] shrink-0">
-                            <Icon className="w-4 h-4" />
+                          <div className="w-14 h-11 sm:w-16 sm:h-12 rounded-xl overflow-hidden border border-[#EAEAE7] bg-[#F5F5F3] shrink-0">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={imgSrc}
+                              alt={pkg.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
                           </div>
                           <div className="min-w-0">
                             <p className="text-xs sm:text-sm font-bold text-[#171717] group-hover:text-[#2C72B2] transition-colors leading-snug">
@@ -779,38 +772,43 @@ export default function PhotographyBookingClient({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {packages.map((pkg) => {
-            const Icon = getPackageIcon(pkg.code);
+            const imgSrc = getPackageImage(pkg.code);
             return (
               <div
                 key={pkg.code}
-                className="p-6 sm:p-7 rounded-3xl bg-white border border-[#EAEAE7] hover:border-[#2C72B2]/45 shadow-uxi-sm hover:shadow-uxi-md transition-all flex flex-col justify-between gap-6"
+                className="overflow-hidden rounded-3xl bg-white border border-[#EAEAE7] hover:border-[#2C72B2]/45 shadow-uxi-sm hover:shadow-uxi-md transition-all flex flex-col justify-between group"
               >
-                <div className="space-y-5">
-                  {/* Top Header */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-2xl bg-[#EBF3FA] border border-[#D5E7F7] flex items-center justify-center text-[#2C72B2] shrink-0">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#8E8E8E] block">
-                          Package {pkg.numberLabel}
-                        </span>
-                        <h3 className="text-xl font-black text-[#171717] leading-tight">
-                          {pkg.title}
-                        </h3>
-                      </div>
-                    </div>
-                    {pkg.badge && (
-                      <span className="px-2.5 py-1 rounded-full bg-[#ECFDF3] border border-[#ABEFC6] text-[#027A48] text-[10px] font-mono font-bold uppercase shrink-0">
-                        {pkg.badge}
+                <div>
+                  {/* Real Editorial Cover Photograph */}
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F5F5F3] border-b border-[#EAEAE7]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={imgSrc}
+                      alt={pkg.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                    <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#171717] text-[10px] font-mono font-extrabold uppercase tracking-wider shadow-xs">
+                        Package {pkg.numberLabel}
                       </span>
-                    )}
+                      {pkg.badge && (
+                        <span className="px-2.5 py-1 rounded-full bg-[#ECFDF3]/95 backdrop-blur-md border border-[#ABEFC6] text-[#027A48] text-[10px] font-mono font-bold uppercase shadow-xs">
+                          {pkg.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div className="absolute bottom-3.5 left-4 right-4">
+                      <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight drop-shadow-xs">
+                        {pkg.title}
+                      </h3>
+                    </div>
                   </div>
 
-                  <p className="text-xs font-mono uppercase tracking-wider text-[#2C72B2] font-bold">
-                    {pkg.subtitle}
-                  </p>
+                  <div className="p-6 sm:p-7 space-y-5">
+                    <p className="text-xs font-mono uppercase tracking-wider text-[#2C72B2] font-bold">
+                      {pkg.subtitle}
+                    </p>
 
                   {/* Feature bullets */}
                   <ul className="space-y-2">
@@ -883,9 +881,10 @@ export default function PhotographyBookingClient({
                     </span>
                   </div>
                 </div>
+                </div>
 
                 {/* Actions: View Details + Book Now */}
-                <div className="pt-4 border-t border-[#EAEAE7] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-4 border-t border-[#EAEAE7] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setDetailPkg(pkg)}
@@ -911,9 +910,14 @@ export default function PhotographyBookingClient({
 
         {/* Optional Pro Camera Add-on Highlight Card */}
         <div className="mt-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#171717] to-[#1F2937] text-white border border-[#2C72B2]/30 shadow-uxi-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-[#38BDF8] shrink-0">
-              <Camera className="w-7 h-7" />
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <div className="w-28 h-22 sm:w-32 sm:h-24 rounded-2xl overflow-hidden bg-white border border-white/15 shrink-0 shadow-md">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/photography/nikon-z6.jpg"
+                alt={settings.cameraAddonName}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="space-y-1.5">
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/30 text-[#38BDF8] text-[10px] font-mono uppercase tracking-wider font-bold">
@@ -1303,35 +1307,43 @@ export default function PhotographyBookingClient({
                       {/* 4 Package selector cards */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {packages.map((pkg) => {
-                          const Icon = getPackageIcon(pkg.code);
+                          const imgSrc = getPackageImage(pkg.code);
                           const isSelected = selectedPkg?.code === pkg.code;
                           return (
                             <button
                               key={pkg.code}
                               type="button"
                               onClick={() => handleSelectPackage(pkg.code, false)}
-                              className={`text-left p-4 rounded-2xl border transition-all ${
+                              className={`text-left p-3.5 rounded-2xl border transition-all flex items-center gap-3 ${
                                 isSelected
                                   ? "bg-[#EBF3FA]/70 border-[#2C72B2] ring-2 ring-[#2C72B2]/15"
                                   : "bg-[#FAFAF8] border-[#EAEAE7] hover:border-[#2C72B2]/40"
                               }`}
                             >
-                              <div className="flex items-center justify-between mb-2">
-                                <Icon
-                                  className={`w-4 h-4 ${
-                                    isSelected ? "text-[#2C72B2]" : "text-[#6F6F6F]"
-                                  }`}
+                              <div className="w-14 h-14 rounded-xl overflow-hidden border border-[#EAEAE7] bg-white shrink-0">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={imgSrc}
+                                  alt={pkg.title}
+                                  className="w-full h-full object-cover"
                                 />
-                                <span className="text-xs font-mono font-extrabold text-[#171717]">
-                                  {getStartingPrice(pkg)}
-                                </span>
                               </div>
-                              <p className="text-sm font-extrabold text-[#171717]">
-                                {pkg.title}
-                              </p>
-                              <p className="text-[11px] text-[#6F6F6F] mt-0.5">
-                                {pkg.durationLabel}
-                              </p>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[10px] font-mono uppercase text-[#2C72B2] font-bold">
+                                    Package {pkg.numberLabel}
+                                  </span>
+                                  <span className="text-xs font-mono font-extrabold text-[#171717]">
+                                    {getStartingPrice(pkg)}
+                                  </span>
+                                </div>
+                                <p className="text-xs sm:text-sm font-extrabold text-[#171717] mt-0.5 leading-snug">
+                                  {pkg.title}
+                                </p>
+                                <p className="text-[11px] text-[#6F6F6F] truncate">
+                                  {pkg.durationLabel}
+                                </p>
+                              </div>
                             </button>
                           );
                         })}
@@ -1447,16 +1459,23 @@ export default function PhotographyBookingClient({
                               : "bg-[#FAFAF8] border-[#EAEAE7] hover:border-[#2C72B2]/40"
                           }`}
                         >
-                          <div className="flex items-start gap-3">
+                          <div className="flex items-center gap-3">
                             <input
                               type="checkbox"
                               checked={cameraAddon}
                               onChange={(e) => setCameraAddon(e.target.checked)}
-                              className="w-4 h-4 mt-1 rounded text-[#2C72B2] focus:ring-[#2C72B2]"
+                              className="w-4 h-4 rounded text-[#2C72B2] focus:ring-[#2C72B2] shrink-0"
                             />
+                            <div className="w-12 h-10 rounded-lg overflow-hidden border border-[#EAEAE7] bg-white shrink-0">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src="/photography/nikon-z6.jpg"
+                                alt={settings.cameraAddonName}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
                             <div>
-                              <p className="text-sm font-extrabold text-[#171717] flex items-center gap-1.5">
-                                <Camera className="w-4 h-4 text-[#2C72B2]" />
+                              <p className="text-sm font-extrabold text-[#171717]">
                                 {settings.cameraAddonName} Add-on
                               </p>
                               <p className="text-xs text-[#6F6F6F] mt-0.5">
