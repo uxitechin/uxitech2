@@ -570,9 +570,9 @@ export default function PhotographyBookingClient({
       <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 overflow-hidden canvas-radial-glow border-b border-[#EAEAE7]">
         <div className="absolute inset-0 canvas-grid opacity-55 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Hero Left */}
-            <div className="lg:col-span-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-12 lg:gap-y-6 items-start">
+            {/* Block A: Hero Headline & Description */}
+            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <Badge variant="blue">UXI SERVICES</Badge>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF3] border border-[#ABEFC6] text-[#027A48] text-[11px] font-bold uppercase tracking-wider">
@@ -593,80 +593,14 @@ export default function PhotographyBookingClient({
                 from luxury car deliveries and birthdays to couple shoots and pro Instagram reel
                 editing across Vijayawada, Mangalagiri, Gannavaram &amp; Guntur.
               </p>
-
-              {/* Key Business Rule Highlights */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <div className="p-3.5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
-                    Instant Confirmation
-                  </span>
-                  <p className="text-sm font-extrabold text-[#171717] mt-0.5">
-                    Pay {settings.advancePercentage}% Advance
-                  </p>
-                  <p className="text-[11px] text-[#6F6F6F]">For any selected package</p>
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
-                    Booking Rule
-                  </span>
-                  <p className="text-sm font-extrabold text-[#171717] mt-0.5">
-                    Min {settings.minAdvanceDays} Days Advance
-                  </p>
-                  <p className="text-[11px] text-[#6F6F6F]">Required for online slots</p>
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
-                    Pro Upgrade
-                  </span>
-                  <p className="text-sm font-extrabold text-[#171717] mt-0.5">
-                    Nikon Z6 Add-on
-                  </p>
-                  <p className="text-[11px] text-[#6F6F6F]">
-                    +{formatINR(settings.cameraAddonPrice)} on any shoot
-                  </p>
-                </div>
-              </div>
-
-              {/* Hero CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <Button
-                  size="lg"
-                  variant="primary"
-                  onClick={() =>
-                    bookingSectionRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    })
-                  }
-                  className="w-full sm:w-auto justify-center"
-                >
-                  BOOK YOUR SHOOT
-                </Button>
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  arrowDirection="down"
-                  onClick={() =>
-                    packagesSectionRef.current?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    })
-                  }
-                  className="w-full sm:w-auto justify-center"
-                >
-                  EXPLORE PACKAGES
-                </Button>
-              </div>
             </div>
 
-            {/* Hero Right: Visual Package Showcase + Urgent Contact Card */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="p-6 rounded-3xl bg-white border border-[#EAEAE7] shadow-uxi-md space-y-5">
+            {/* Block B: Transparent Regional Pricing FIRST (Mobile top below intro, Desktop right column) */}
+            <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 space-y-4">
+              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[#EAEAE7] shadow-uxi-md space-y-5">
                 <div className="flex items-center justify-between border-b border-[#EAEAE7] pb-4">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-2xl bg-[#EBF3FA] border border-[#D5E7F7] flex items-center justify-center text-[#2C72B2]">
+                    <div className="w-10 h-10 rounded-2xl bg-[#EBF3FA] border border-[#D5E7F7] flex items-center justify-center text-[#2C72B2] shrink-0">
                       <Film className="w-5 h-5" />
                     </div>
                     <div>
@@ -696,16 +630,16 @@ export default function PhotographyBookingClient({
                             <Icon className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-bold text-[#171717] group-hover:text-[#2C72B2] transition-colors truncate">
+                            <p className="text-xs sm:text-sm font-bold text-[#171717] group-hover:text-[#2C72B2] transition-colors leading-snug">
                               {pkg.numberLabel}. {pkg.title}
                             </p>
-                            <p className="text-[11px] text-[#6F6F6F] truncate">
+                            <p className="text-[11px] text-[#6F6F6F] truncate mt-0.5">
                               {pkg.durationLabel} · {pkg.deliveryLabel}
                             </p>
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-xs font-mono font-extrabold text-[#171717] block">
+                          <span className="text-xs font-mono font-extrabold text-[#171717] block whitespace-nowrap">
                             {getStartingPrice(pkg)}
                           </span>
                           <span className="text-[10px] font-mono text-[#2C72B2] font-semibold">
@@ -750,6 +684,75 @@ export default function PhotographyBookingClient({
                     {settings.contactPhone2}
                   </a>
                 </div>
+              </div>
+            </div>
+
+            {/* Block C: Advance Payment, Booking Rules & CTAs (Comes AFTER prices on mobile!) */}
+            <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-6">
+              {/* Key Business Rule Highlights */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="p-3.5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
+                    Instant Confirmation
+                  </span>
+                  <p className="text-sm font-extrabold text-[#171717] mt-0.5">
+                    Pay {settings.advancePercentage}% Advance
+                  </p>
+                  <p className="text-[11px] text-[#6F6F6F]">For any selected package</p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
+                    Booking Rule
+                  </span>
+                  <p className="text-sm font-extrabold text-[#171717] mt-0.5">
+                    Min {settings.minAdvanceDays} Days Advance
+                  </p>
+                  <p className="text-[11px] text-[#6F6F6F]">Required for online slots</p>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white border border-[#EAEAE7] shadow-xs">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
+                    Pro Upgrade
+                  </span>
+                  <p className="text-sm font-extrabold text-[#171717] mt-0.5">
+                    Nikon Z6 Add-on
+                  </p>
+                  <p className="text-[11px] text-[#6F6F6F]">
+                    +{formatINR(settings.cameraAddonPrice)} on any shoot
+                  </p>
+                </div>
+              </div>
+
+              {/* Hero CTAs */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Button
+                  size="lg"
+                  variant="primary"
+                  onClick={() =>
+                    bookingSectionRef.current?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    })
+                  }
+                  className="w-full sm:w-auto justify-center"
+                >
+                  BOOK YOUR SHOOT
+                </Button>
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  arrowDirection="down"
+                  onClick={() =>
+                    packagesSectionRef.current?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    })
+                  }
+                  className="w-full sm:w-auto justify-center"
+                >
+                  EXPLORE PACKAGES
+                </Button>
               </div>
             </div>
           </div>
