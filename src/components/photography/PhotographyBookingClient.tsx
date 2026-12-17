@@ -578,36 +578,96 @@ export default function PhotographyBookingClient({
   return (
     <div className="min-h-screen bg-[#FFFDF9] text-[#171717]">
       {/* ================================================================ */}
-      {/* 1. HERO + ALL 4 FULL PACKAGES IMMEDIATELY                        */}
+      {/* 1. HERO: ALL 4 PACKAGES VISIBLE IMMEDIATELY AT STARTING SPOT     */}
       {/* ================================================================ */}
-      <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 overflow-hidden canvas-radial-glow border-b border-[#EAEAE7]">
+      <section className="relative pt-20 sm:pt-28 pb-12 sm:pb-20 overflow-hidden canvas-radial-glow border-b border-[#EAEAE7]">
         <div className="absolute inset-0 canvas-grid opacity-55 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Clean Top Intro */}
-          <div className="max-w-3xl space-y-5 mb-10 sm:mb-14">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Badge variant="blue">UXI SERVICES</Badge>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF3] border border-[#ABEFC6] text-[#027A48] text-[11px] font-bold uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                Online Booking Available
-              </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center mb-12 sm:mb-16">
+            {/* Compact Top Title (Left on desktop, ultra-compact header on mobile so all 4 packages fit on screen 1) */}
+            <div className="lg:col-span-6 space-y-2 sm:space-y-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="blue" className="text-[10px] py-0.5 px-2.5">UXI SERVICES</Badge>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ECFDF3] border border-[#ABEFC6] text-[#027A48] text-[10px] font-bold uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+                  Online Booking Available
+                </span>
+              </div>
+
+              <h1 className="text-2xl sm:text-5xl lg:text-6xl font-black tracking-[-0.03em] text-[#171717] leading-[1.06]">
+                Photography &amp;{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2C72B2] via-[#1D68BD] to-[#2563EB]">
+                  Reel Shoots.
+                </span>
+              </h1>
+
+              <p className="hidden sm:block text-base sm:text-lg text-[#6F6F6F] max-w-xl leading-relaxed">
+                Capture your special moments. Turn your ideas into high-impact creative reels —
+                from luxury car deliveries and birthdays to couple shoots and pro Instagram reel
+                editing across Vijayawada, Mangalagiri, Gannavaram &amp; Guntur.
+              </p>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl font-black tracking-[-0.03em] text-[#171717] leading-[1.03]">
-              Photography &amp;{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2C72B2] via-[#1D68BD] to-[#2563EB]">
-                Reel Shoots.
-              </span>
-            </h1>
+            {/* All 4 Packages At One Visible Spot Right At The Top */}
+            <div className="lg:col-span-6">
+              <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-white border border-[#EAEAE7] shadow-uxi-md space-y-2.5 sm:space-y-3.5">
+                <div className="flex items-center justify-between border-b border-[#EAEAE7] pb-2.5 sm:pb-3">
+                  <div>
+                    <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-[#2C72B2] font-bold block">
+                      4 Curated Packages
+                    </span>
+                    <h2 className="text-sm sm:text-base font-extrabold text-[#171717] leading-tight">
+                      Transparent Regional Pricing
+                    </h2>
+                  </div>
+                  <Badge variant="neutral" className="text-[10px] py-0.5 px-2">AP</Badge>
+                </div>
 
-            <p className="text-base sm:text-xl text-[#6F6F6F] max-w-2xl leading-relaxed">
-              Capture your special moments. Turn your ideas into high-impact creative reels —
-              from luxury car deliveries and birthdays to couple shoots and pro Instagram reel
-              editing across Vijayawada, Mangalagiri, Gannavaram &amp; Guntur.
-            </p>
+                <div className="space-y-2">
+                  {packages.map((pkg) => {
+                    const imgSrc = getPackageImage(pkg.code);
+                    return (
+                      <button
+                        key={pkg.code}
+                        type="button"
+                        onClick={() => handleSelectPackage(pkg.code, true)}
+                        className="w-full text-left p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-[#FAFAF8] hover:bg-[#EBF3FA]/50 border border-[#EAEAE7] hover:border-[#2C72B2]/45 transition-all flex items-center justify-between gap-2.5 group"
+                      >
+                        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                          <div className="w-12 h-10 sm:w-16 sm:h-12 rounded-lg sm:rounded-xl overflow-hidden border border-[#EAEAE7] bg-[#F5F5F3] shrink-0">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={imgSrc}
+                              alt={pkg.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs sm:text-sm font-bold text-[#171717] group-hover:text-[#2C72B2] transition-colors leading-tight line-clamp-1">
+                              {pkg.numberLabel}. {pkg.title}
+                            </p>
+                            <p className="text-[10px] sm:text-[11px] text-[#6F6F6F] truncate mt-0.5">
+                              {pkg.durationLabel} · {pkg.deliveryLabel}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="text-[11px] sm:text-xs font-mono font-extrabold text-[#171717] block whitespace-nowrap">
+                            {getStartingPrice(pkg)}
+                          </span>
+                          <span className="text-[10px] font-mono text-[#2C72B2] font-bold">
+                            Book →
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* All 4 Full Package Cards Directly Visible (No Minimised List) */}
+          {/* Full Detailed Package Cards Below */}
           <div id="packages" className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {packages.map((pkg) => {
             const imgSrc = getPackageImage(pkg.code);
